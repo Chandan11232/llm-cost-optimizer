@@ -1,7 +1,10 @@
-import { defineConfig } from "jest-config";
+import type { Config } from "jest";
 
-export default defineConfig({
+const config: Config = {
   testEnvironment: "jsdom",
   preset: "ts-jest",
   testMatch: ["**/__tests__/**/*.test.ts"],
-});
+};
+
+export default config;
+
