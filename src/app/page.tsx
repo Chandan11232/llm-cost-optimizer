@@ -37,7 +37,8 @@ export default function Home() {
     setNote(json.notes?.[0] ?? json.error ?? "");
   }
 
-  const field = "w-full rounded border border-gray-300 p-2 text-black";
+  const field =
+    "w-full rounded border border-gray-600 bg-gray-900 p-2 text-white placeholder-gray-500";
   const label = "block text-sm font-medium mb-1";
 
   return (
