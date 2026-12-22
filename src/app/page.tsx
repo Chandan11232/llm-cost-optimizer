@@ -34,6 +34,15 @@ export default function Home() {
       body: JSON.stringify({ description }),
     });
     const json = await res.json();
+    if (json.success && json.data) {
+      const clamp = (n: number) => Math.min(1, Math.max(0, Number(n) || 0));
+      setForm((f) => ({
+        ...f,
+        ...json.data,
+        shared_prefix_share: clamp(json.data.shared_prefix_share),
+        batchable_share: clamp(json.data.batchable_share),
+      }));
+    }
     setNote(json.notes?.[0] ?? json.error ?? "");
   }
 
